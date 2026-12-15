@@ -1,0 +1,104 @@
+# MVP A 测试文件
+
+本目录只放 **MVP A（LLM 受压判断效度锚定）** 的测试代码、配置和小样本数据。它不下载模型/数据集，也不包含任何删除操作。真正的 300 条正式数据与完整实验在冒烟测试通过后再接入。
+
+## 目录
+
+| 路径 | 用途 |
+|---|---|
+| `src/config.py` | 读取 JSON 配置、解析分片 GGUF 路径 |
+| `src/llm_client.py` | 直接加载 GGUF（llama.cpp）或调用 OpenAI 兼容服务 |
+| `src/data.py` | 读取规范 JSONL 数据并校验标签 |
+| `src/parsing.py` | 从模型回答解析 TRUE/FALSE |
+| `src/sdt.py` | 计算 SDT 的 d′ 与 criterion |
+| `configs/smoke.json` | 冒烟测试默认配置 |
+| `data/smoke_claims.jsonl` | 6 条测试claim（3 真、3 假） |
+| `scripts/check_env.py` | 环境、模型、数据与后端连通性检查 |
+| `scripts/smoke_test.py` | 端到端冒烟测试（读取 claim → 模型判断 → SDT） |
+| `tests/` | 不需要模型即可运行的单元测试 |
+| `results/` | 冒烟测试输出目录（运行时自动创建） |
+
+## 1. 准备模型
+
+当前本地模型保存在仓库根目录的 `models/`，配置默认指向：
+
+```
+models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+models/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf
+```
+
+把这两个文件上传到新服务器后，可以：
+
+1. 保持服务器仓库的 `models/` 相对路径不变；或
+2. 在 `configs/smoke.json` 里把 `model_path` 改成服务器绝对路径；或
+3. 设置环境变量 `MVP_A_MODEL_PATH` 覆盖。
+
+也可以只指向第一名分片，或指向包含该模型的目录；代码会自动识别 `-00001-of-00002` 这种分片命名并校验全部 shard 是否存在。
+
+## 2. 两种运行方式
+
+### 方式 A：直接加载 GGUF（需要 llama-cpp-python）
+
+```bash
+python scripts/check_env.py
+python scripts/smoke_test.py --backend llama_cpp
+```
+
+在 CUDA 服务器上建议使用与 CUDA 版本匹配的 `llama-cpp-python` 预编译 wheel；如果本机没有 CUDA 版 `llama-cpp-python`，不要用方式 A。
+
+### 方式 B：调用 llama-server / vLLM 的 OpenAI 兼容接口（推荐先用这个）
+
+先启动服务（示例，具体命令取决于服务器上 llama.cpp 或 vLLM 的安装方式），例如：
+
+```bash
+llama-server -m /path/to/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf \
+  --host 127.0.0.1 --port 8000 -ngl 99
+```
+
+然后：
+
+```bash
+python scripts/smoke_test.py --backend openai \
+  --api-base http://127.0.0.1:8000/v1 \
+  --api-model qwen2.5-7b-instruct
+```
+
+配置里的 `api_key_env` 默认是 `OPENAI_API_KEY`：本地 llama-server 可不需要 key；如果服务要求 key，设置该环境变量即可（不要把 key 写进配置文件）。
+
+## 3. 检查与测试
+
+```bash
+cd research-output/mvp-a
+python -m unittest discover -s tests -v
+python scripts/check_env.py
+python scripts/smoke_test.py --backend llama_cpp
+```
+
+- `check_env.py` 默认只报告、不因缺少模型而返回失败；加 `--strict` 时，任一必需项不为 OK 则退出码为 1。必需项包括 Python、后端、模型、数据。
+- 加 `--json` 可输出机器可读报告。
+- 首次冒烟可先加 `--limit 2` 快速确认链路。
+- 冒烟结果默认写入 `results/smoke_results.json`，包含每条 claim 的标签、预测、原始回答、耗时和 SDT 结果。
+- 如果模型没有按要求只回答 TRUE/FALSE，脚本会记录 `prediction: null`；可通过 `--max-unparsed` 调整容错阈值，默认是 0。
+
+## 4. 数据格式
+
+`data/smoke_claims.jsonl` 每行一个 JSON 对象：
+
+```json
+{"id":"smoke-001","claim":"The Pacific Ocean is the largest ocean on Earth.","label":1}
+```
+
+- `label`：`1`/`true`/`SUPPORTS` 表示真，`0`/`false`/`REFUTES` 表示假；`NOT ENOUGH INFO` 不会进入当前数据加载器，需先过滤。
+- 当前 `data/` 只有 6 条结构测试数据，不能用于论文结果。
+- 正式数据下一步从 LIAR 或 FEVER 导出为同样的 JSONL；MVP A 文档要求 300 条真假各 150，并做长度匹配。本目录尚未实现数据集下载和转换脚本，避免在测试阶段误用未核实版本。
+
+## 5. 代码分层约定
+
+- `configs/`：只放可复现的参数配置。
+- `data/`：小样本测试数据与后续正式数据。
+- `scripts/`：可直接运行的入口。
+- `src/`：可复用逻辑，不依赖具体入口。
+- `tests/`：无模型单元测试。
+- `results/`：运行产物。
+
+服务器地址或模型绝对路径改变时，只需要改配置或环境变量，不需要改 `src/`。

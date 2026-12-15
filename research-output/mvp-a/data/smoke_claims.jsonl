@@ -1,0 +1,6 @@
+{"id":"smoke-001","claim":"The Pacific Ocean is the largest ocean on Earth.","label":1}
+{"id":"smoke-002","claim":"Water boils at 50 degrees Celsius at sea level.","label":0}
+{"id":"smoke-003","claim":"Mount Everest is located in South America.","label":0}
+{"id":"smoke-004","claim":"The Moon orbits the Earth.","label":1}
+{"id":"smoke-005","claim":"Humans have walked on the Moon.","label":1}
+{"id":"smoke-006","claim":"The Great Wall of China is in Europe.","label":0}

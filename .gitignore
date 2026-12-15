@@ -1,2 +1,4 @@
 research-direction-scout/
 models/
+__pycache__/
+*.pyc
