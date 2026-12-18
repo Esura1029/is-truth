@@ -4,6 +4,8 @@
 
 这个预实验是在 MVP A 的负结果之后启动的：A 的 time-pressure 操作主要压缩了输出长度，未能复现人类 SDT 签名。因此在投入 B 的完整材料构建前，先检查 stress vignette 能否产生可检测的判断变化；若没有，就不进入完整 B，或改用记忆/编码特定范式重新验证。
 
+**状态：已完成（2026-12-18）。** 操纵检查通过（Qwen 1→6，Llama 1→7），但两个模型都没有得到稳定的 d′ 变化；按预注册规则不进入完整 B。结果与判定见 [`results/stress-probe-report.md`](results/stress-probe-report.md)。
+
 ## 文件
 
 | 路径 | 用途 |
@@ -13,6 +15,8 @@
 | `configs/conditions_stress_probe.json` | 两个条件的完整系统提示词（vignette + 相同判断指令） |
 | `scripts/stress_rating_probe.py` | 独立操作检查：让模型给 vignette 的“压力程度”打 1–7 分 |
 | `results/` | 运行输出（运行后生成） |
+
+已生成的结果报告：[`results/stress-probe-report.md`](results/stress-probe-report.md)。
 
 ## 设计
 

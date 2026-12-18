@@ -1,0 +1,71 @@
+{
+  "run": "stress_probe_qwen25",
+  "method": "paired bootstrap over claims, percentile 95% CI",
+  "n_claims_total": 100,
+  "n_claims_complete": 100,
+  "n_excluded_incomplete": 0,
+  "resamples_requested": 10000,
+  "resamples_used": 10000,
+  "seed": 20261219,
+  "observed": {
+    "control": {
+      "d_prime": 1.3858001289143536,
+      "criterion": 0.38741927635777934,
+      "accuracy": 0.74
+    },
+    "pressure": {
+      "d_prime": 1.4283338952018898,
+      "criterion": 0.46081984446514507,
+      "accuracy": 0.74
+    },
+    "pressure_minus_control": {
+      "d_prime": 0.042533766287536245,
+      "criterion": 0.07340056810736573,
+      "accuracy": 0.0
+    }
+  },
+  "ci_95": {
+    "control": {
+      "d_prime": [
+        0.8568744674437061,
+        2.0574838772967206
+      ],
+      "criterion": [
+        0.11913301876728227,
+        0.7130467589727196
+      ],
+      "accuracy": [
+        0.65,
+        0.82
+      ]
+    },
+    "pressure": {
+      "d_prime": [
+        0.8874439740331375,
+        2.13879423322403
+      ],
+      "criterion": [
+        0.18882628885060623,
+        0.8093517289743273
+      ],
+      "accuracy": [
+        0.65,
+        0.82
+      ]
+    },
+    "pressure_minus_control": {
+      "d_prime": [
+        -0.1470469118889817,
+        0.3247582266008961
+      ],
+      "criterion": [
+        0.0,
+        0.22254516103377528
+      ],
+      "accuracy": [
+        -0.030000000000000027,
+        0.030000000000000027
+      ]
+    }
+  }
+}

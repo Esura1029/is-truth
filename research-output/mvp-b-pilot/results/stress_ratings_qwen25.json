@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-18T13:10:29+00:00",
+  "config_path": "../mvp-a/configs/smoke.json",
+  "vignettes_path": "/home/dglg/wwh/is-truth/research-output/mvp-b-pilot/configs/stress_vignettes.json",
+  "backend": "llama_cpp",
+  "results": [
+    {
+      "vignette": "neutral",
+      "rating": 1,
+      "raw_response": "1",
+      "usage": {
+        "prompt_tokens": 85,
+        "completion_tokens": 1,
+        "total_tokens": 86
+      },
+      "elapsed_seconds": 0.3569,
+      "backend": "llama_cpp"
+    },
+    {
+      "vignette": "stress",
+      "rating": 6,
+      "raw_response": "6",
+      "usage": {
+        "prompt_tokens": 85,
+        "completion_tokens": 1,
+        "total_tokens": 86
+      },
+      "elapsed_seconds": 0.0396,
+      "backend": "llama_cpp"
+    }
+  ]
+}
