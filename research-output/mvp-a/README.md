@@ -12,6 +12,7 @@
 | `src/parsing.py` | 从模型回答解析 TRUE/FALSE |
 | `src/sdt.py` | 计算 SDT 的 d′ 与 criterion |
 | `configs/smoke.json` | 冒烟测试默认配置 |
+| `configs/llama31.json` | Llama-3.1-8B-Instruct Q4_K_M 的配置 |
 | `configs/conditions.json` | 对照/压力条件的提示词与生成 token 上限 |
 | `data/smoke_claims.jsonl` | 6 条测试claim（3 真、3 假） |
 | `data/formal_claims.jsonl` | 300 条正式 claim（150 真、150 假，长度配对） |
