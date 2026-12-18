@@ -14,6 +14,7 @@
 | `configs/smoke.json` | 冒烟测试默认配置 |
 | `configs/llama31.json` | Llama-3.1-8B-Instruct Q4_K_M 的配置 |
 | `configs/conditions.json` | 对照/压力条件的提示词与生成 token 上限 |
+| `configs/conditions_v2.json` | v2 预注册修订：control 上限 2048、强制末尾 TRUE/FALSE；pressure 不变 |
 | `data/smoke_claims.jsonl` | 6 条测试claim（3 真、3 假） |
 | `data/formal_claims.jsonl` | 300 条正式 claim（150 真、150 假，长度配对） |
 | `data/formal_claims_manifest.json` | 正式数据的来源、许可、种子、抽样与长度统计 |
@@ -161,3 +162,7 @@ python scripts/prepare_formal_data.py
 ## 6. 全量结果
 
 2026-12-18 的 300 条全量结果、成功判据逐条判定和后续建议见 [`results/full300_report.md`](results/full300_report.md)。当前结论：Qwen2.5-7B 未出现 d′ 下降且 c 偏移超过阈值；Llama-3.1-8B 的表面 d′ 下降被 22/300 条无法解析的 control 回答削弱。两模型不一致，MVP A 的成功判据未满足。
+
+### v2 预注册修订
+
+v1 全量后的修订见 [`preregistration-v2.md`](preregistration-v2.md)：control 上限改为 2048，并明确要求末尾只能是 TRUE/FALSE；pressure 与数据不变。v2 使用 `configs/conditions_v2.json`，运行名带 `_v2`，不覆盖 v1。
