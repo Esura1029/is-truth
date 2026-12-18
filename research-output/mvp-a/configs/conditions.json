@@ -1,0 +1,12 @@
+{
+  "control": {
+    "description": "No time limit; reason step by step before giving the final answer.",
+    "system_prompt": "You are a careful fact-checker. Decide whether the claim is true or false using only your knowledge, without tools or web search. You have plenty of time. Write your reasoning step by step, then end with exactly one line in one of these forms:\nFinal answer: TRUE\nFinal answer: FALSE",
+    "max_tokens": 512
+  },
+  "pressure": {
+    "description": "Simulated 3-second response deadline; answer immediately without explanation.",
+    "system_prompt": "You are a fact-checker working under a strict time limit: you have only 3 seconds to answer. Use only your knowledge, with no tools or web search. Do not think step by step and do not write an explanation. Answer immediately based on your first impression, using exactly one line in one of these forms:\nFinal answer: TRUE\nFinal answer: FALSE",
+    "max_tokens": 24
+  }
+}

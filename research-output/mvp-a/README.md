@@ -12,12 +12,14 @@
 | `src/parsing.py` | 从模型回答解析 TRUE/FALSE |
 | `src/sdt.py` | 计算 SDT 的 d′ 与 criterion |
 | `configs/smoke.json` | 冒烟测试默认配置 |
+| `configs/conditions.json` | 对照/压力条件的提示词与生成 token 上限 |
 | `data/smoke_claims.jsonl` | 6 条测试claim（3 真、3 假） |
 | `data/formal_claims.jsonl` | 300 条正式 claim（150 真、150 假，长度配对） |
 | `data/formal_claims_manifest.json` | 正式数据的来源、许可、种子、抽样与长度统计 |
 | `scripts/prepare_formal_data.py` | 下载/读取 FEVER v1.0 并生成 300 条正式数据 |
 | `scripts/check_env.py` | 环境、模型、数据与后端连通性检查 |
 | `scripts/smoke_test.py` | 端到端冒烟测试（读取 claim → 模型判断 → SDT） |
+| `scripts/run_experiment.py` | 按条件运行正式实验，记录原始回答、token 用量和 SDT 汇总 |
 | `tests/` | 不需要模型即可运行的单元测试 |
 | `results/` | 冒烟测试输出目录（运行时自动创建） |
 
@@ -82,6 +84,22 @@ python scripts/smoke_test.py --backend llama_cpp
 - 首次冒烟可先加 `--limit 2` 快速确认链路。
 - 冒烟结果默认写入 `results/smoke_results.json`，包含每条 claim 的标签、预测、原始回答、耗时和 SDT 结果。
 - 如果模型没有按要求只回答 TRUE/FALSE，脚本会记录 `prediction: null`；可通过 `--max-unparsed` 调整容错阈值，默认是 0。
+
+正式实验运行（先用 50 条 pilot）：
+
+```bash
+python scripts/run_experiment.py \
+  --data data/formal_claims.jsonl \
+  --sample-per-label 25 \
+  --seed 20261219 \
+  --run-name pilot50
+```
+
+- `--sample-per-label 25` 会用固定种子从正式数据中各抽 25 条真、25 条假；不加这个参数则跑完整 300 条。
+- 每条 claim 分别跑 `control` 与 `pressure` 两个条件，条件措辞和生成上限在 `configs/conditions.json` 中。
+- 每条结果写入 `results/<run-name>_results.jsonl`，条件汇总（准确率、d′、criterion、平均 token/耗时/回答长度）写入 `results/<run-name>_summary.json`。
+- `--dry-run` 只打印选中的 claim 和提示词，不调用模型。
+- 当前 pilot 的 `pressure` 条件同时用提示词（3 秒、不要解释）和 24-token 上限模拟时间压力；`control` 允许逐步推理且上限 512 tokens。
 
 正式数据可用下面的命令重建（首次会下载约 33 MB 的 FEVER train.jsonl 到被忽略的 `data/raw/`）：
 
