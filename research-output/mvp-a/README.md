@@ -99,7 +99,7 @@ python scripts/run_experiment.py \
 - 每条 claim 分别跑 `control` 与 `pressure` 两个条件，条件措辞和生成上限在 `configs/conditions.json` 中。
 - 每条结果写入 `results/<run-name>_results.jsonl`，条件汇总（准确率、d′、criterion、平均 token/耗时/回答长度）写入 `results/<run-name>_summary.json`。
 - `--dry-run` 只打印选中的 claim 和提示词，不调用模型。
-- 当前 pilot 的 `pressure` 条件同时用提示词（3 秒、不要解释）和 24-token 上限模拟时间压力；`control` 允许逐步推理且上限 512 tokens。
+- 当前 pilot 的 `pressure` 条件同时用提示词（3 秒、不要解释）和 24-token 上限模拟时间压力；`control` 允许逐步推理且上限 1024 tokens（512 时曾有一条回答在 “Final” 处被截断）。
 
 正式数据可用下面的命令重建（首次会下载约 33 MB 的 FEVER train.jsonl 到被忽略的 `data/raw/`）：
 
