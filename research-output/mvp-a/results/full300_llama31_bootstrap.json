@@ -1,0 +1,71 @@
+{
+  "run": "full300_llama31",
+  "method": "paired bootstrap over claims, percentile 95% CI",
+  "n_claims_total": 300,
+  "n_claims_complete": 278,
+  "n_excluded_incomplete": 22,
+  "resamples_requested": 10000,
+  "resamples_used": 10000,
+  "seed": 20261219,
+  "observed": {
+    "control": {
+      "d_prime": 2.0202955267307923,
+      "criterion": 0.2399396814899205,
+      "accuracy": 0.8381294964028777
+    },
+    "pressure": {
+      "d_prime": 1.615290361322451,
+      "criterion": 0.1787409630290353,
+      "accuracy": 0.7877697841726619
+    },
+    "pressure_minus_control": {
+      "d_prime": -0.4050051654083413,
+      "criterion": -0.061198718460885204,
+      "accuracy": -0.05035971223021585
+    }
+  },
+  "ci_95": {
+    "control": {
+      "d_prime": [
+        1.6797217014279962,
+        2.4324183758905504
+      ],
+      "criterion": [
+        0.06530374001305934,
+        0.43961489248670654
+      ],
+      "accuracy": [
+        0.7949640287769785,
+        0.8812949640287769
+      ]
+    },
+    "pressure": {
+      "d_prime": [
+        1.290152513470288,
+        1.9763567257723695
+      ],
+      "criterion": [
+        0.016254551632855795,
+        0.35552303199342516
+      ],
+      "accuracy": [
+        0.7374100719424459,
+        0.8345323741007195
+      ]
+    },
+    "pressure_minus_control": {
+      "d_prime": [
+        -0.7617490482917849,
+        -0.07538916922763603
+      ],
+      "criterion": [
+        -0.2324374800138469,
+        0.0989609533883365
+      ],
+      "accuracy": [
+        -0.09352517985611519,
+        -0.007194244604316502
+      ]
+    }
+  }
+}

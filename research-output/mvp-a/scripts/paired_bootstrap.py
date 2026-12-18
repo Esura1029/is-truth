@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Paired claim-level bootstrap for the MVP A control/pressure comparison."""
+"""Paired claim-level bootstrap for the MVP A control/pressure comparison.
+
+Claims without a parsed binary prediction in both conditions are excluded;
+the output reports both the requested and complete-pair counts.
+"""
 from __future__ import annotations
 
 import argparse
@@ -80,6 +84,18 @@ def main() -> int:
         )
         return 2
 
+    complete_order = [
+        claim_id
+        for claim_id in order
+        if by_id[claim_id][args.control].get("prediction") is not None
+        and by_id[claim_id][args.pressure].get("prediction") is not None
+    ]
+    n_total = len(order)
+    order = complete_order
+    if not order:
+        print("No complete pairs with parsed predictions in both conditions.", file=sys.stderr)
+        return 2
+
     def observed() -> dict[str, dict[str, float | None]]:
         control_rows = [
             (int(by_id[claim_id][args.control]["label"]),
@@ -135,6 +151,9 @@ def main() -> int:
     output = {
         "run": args.results.stem.replace("_results", ""),
         "method": "paired bootstrap over claims, percentile 95% CI",
+        "n_claims_total": n_total,
+        "n_claims_complete": len(order),
+        "n_excluded_incomplete": n_total - len(order),
         "resamples_requested": args.resamples,
         "resamples_used": used,
         "seed": args.seed,
