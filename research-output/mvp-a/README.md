@@ -96,6 +96,29 @@ python scripts/run_experiment.py \
   --run-name pilot50
 ```
 
+完整 300 条（不加 `--sample-per-label`）：
+
+```bash
+# Qwen2.5-7B-Instruct
+python scripts/run_experiment.py \
+  --data data/formal_claims.jsonl \
+  --run-name full300_qwen25
+
+# Llama-3.1-8B-Instruct
+python scripts/run_experiment.py \
+  --config configs/llama31.json \
+  --data data/formal_claims.jsonl \
+  --run-name full300_llama31
+```
+
+配对 bootstrap（对完整 300 条计算 Δd′/Δc 的 95% CI）：
+
+```bash
+python scripts/paired_bootstrap.py \
+  --results results/full300_qwen25_results.jsonl \
+  --out results/full300_qwen25_bootstrap.json
+```
+
 - `--sample-per-label 25` 会用固定种子从正式数据中各抽 25 条真、25 条假；不加这个参数则跑完整 300 条。
 - 每条 claim 分别跑 `control` 与 `pressure` 两个条件，条件措辞和生成上限在 `configs/conditions.json` 中。
 - 每条结果写入 `results/<run-name>_results.jsonl`，条件汇总（准确率、d′、criterion、平均 token/耗时/回答长度）写入 `results/<run-name>_summary.json`。
