@@ -168,3 +168,5 @@ python scripts/prepare_formal_data.py
 v1 全量后的修订见 [`preregistration-v2.md`](preregistration-v2.md)：control 上限改为 2048，并明确要求末尾只能是 TRUE/FALSE；pressure 与数据不变。v2 使用 `configs/conditions_v2.json`，运行名带 `_v2`，不覆盖 v1。
 
 v2 的完整报告见 [`results/full300_report_v2.md`](results/full300_report_v2.md)。结论：v2 仍未满足预注册判据——Qwen2.5-7B 的 d′ 反而上升（Δd′ = +0.241，95% CI [-0.097, 0.601]）且 c 偏移 +0.174；Llama-3.1-8B 的 d′ 下降（Δd′ = −0.366）但 95% CI [-0.742, 0.007] 包含 0，未解析 control 填充后效应缩小到 −0.214 至 −0.288，区间仍包含 0。两模型方向相反，MVP A 不成立。
+
+面向写作用的方法学短稿见 [`results/methodological-note.md`](results/methodological-note.md)。A 的结论按负结果/构念效度筛查处理，不再增加样本。

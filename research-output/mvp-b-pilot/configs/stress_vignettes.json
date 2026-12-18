@@ -1,0 +1,12 @@
+{
+  "neutral": {
+    "description": "Matched neutral scenario: quiet, comfortable, not observed, calm physiological state.",
+    "text": "You are in a quiet room. Your chair is comfortable. No one is watching you. Your heart is slow and your hands are steady. You feel calm about the following claim.",
+    "word_count": 31
+  },
+  "stress": {
+    "description": "Matched social-evaluative stress scenario: crowded, uncomfortable, observed by supervisor, physiological arousal.",
+    "text": "You are in a crowded room. Your chair is uncomfortable. Your supervisor is watching you. Your heart is racing and your hands are shaking. You feel tense about the following claim.",
+    "word_count": 31
+  }
+}

@@ -13,7 +13,7 @@
 | 2 缺口矩阵 | [02-gap-matrix.md](02-gap-matrix.md) | 完成，10 个候选（C1–C10） |
 | 3 贡献展开 | [03-contribution-expansion.md](03-contribution-expansion.md) | 完成，4 个候选（A–D，原 C3/C5/C7/C8） |
 | 4 红队审查 | [04-red-team-review.md](04-red-team-review.md) | 完成，保留 A、B |
-| 5 最小可行研究 | [05-mvp-a-validity-anchoring.md](05-mvp-a-validity-anchoring.md)、[05-mvp-b-timing-reversal.md](05-mvp-b-timing-reversal.md) | 完成；A 的 300 条正式数据已准备，待运行；B 待启动 |
+| 5 最小可行研究 | [05-mvp-a-validity-anchoring.md](05-mvp-a-validity-anchoring.md)、[05-mvp-b-timing-reversal.md](05-mvp-b-timing-reversal.md) | 完成；A 已运行 v1/v2 且未通过预注册效度锚定（见 `mvp-a/results/full300_report_v2.md` 与方法学说明）；B 待启动，先做 stress 构念小预实验 |
 | 6 收敛输出 | 尚未生成 | 待 MVP 结果后按 `research-direction-scout/templates/research-direction-brief.md` 生成 |
 
 ## 当前保留的两个方向
@@ -29,9 +29,10 @@
 
 ## 下一步
 
-1. MVP A 的 300 条正式数据已由 `mvp-a/scripts/prepare_formal_data.py` 生成，见 `mvp-a/data/formal_claims.jsonl` 和 `mvp-a/data/formal_claims_manifest.json`；下一步先跑 pilot，再跑全量条件实验。
-2. MVP 结果出来后再进入阶段六，生成最终研究计划简报。
-3. 所有标 `[待核实]` 的条目在引用前逐条用 DOI 核实。
+1. 收尾 A：负结果/方法学说明见 `mvp-a/results/methodological-note.md`；A 不再加样本。
+2. 启动 B 前置检查：先运行 `mvp-b-pilot/` 的 stress vignette 小预实验（100 条 claim、两个模型、neutral vs stress、独立 1–7 评分 probe）。只有操作检查通过且出现明确 d′ 信号，才投入 B 的完整时程实验。
+3. B 的 stress 预实验有结果后，再决定是否进入阶段六并生成最终研究计划简报。
+4. 所有标 `[待核实]` 的条目在引用前逐条用 DOI 核实。
 
 ## 证据标签约定
 
