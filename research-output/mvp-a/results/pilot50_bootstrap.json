@@ -1,0 +1,68 @@
+{
+  "run": "pilot50",
+  "method": "paired bootstrap over claims, percentile 95% CI",
+  "resamples_requested": 10000,
+  "resamples_used": 10000,
+  "seed": 20261219,
+  "observed": {
+    "control": {
+      "d_prime": 2.0166080256390044,
+      "criterion": 0.16668277924658775,
+      "accuracy": 0.84
+    },
+    "pressure": {
+      "d_prime": 1.658418663445432,
+      "criterion": 0.5758622285869162,
+      "accuracy": 0.76
+    },
+    "pressure_minus_control": {
+      "d_prime": -0.35818936219357234,
+      "criterion": 0.4091794493403284,
+      "accuracy": -0.07999999999999996
+    }
+  },
+  "ci_95": {
+    "control": {
+      "d_prime": [
+        1.2848382000742276,
+        3.145892945199683
+      ],
+      "criterion": [
+        -0.2973907014429371,
+        0.6414936360688306
+      ],
+      "accuracy": [
+        0.74,
+        0.94
+      ]
+    },
+    "pressure": {
+      "d_prime": [
+        0.9058239020648028,
+        2.5850350225160055
+      ],
+      "criterion": [
+        0.17981427889112578,
+        1.0228232889981843
+      ],
+      "accuracy": [
+        0.64,
+        0.88
+      ]
+    },
+    "pressure_minus_control": {
+      "d_prime": [
+        -1.0838163208306455,
+        0.2799723200717885
+      ],
+      "criterion": [
+        0.12938986315084905,
+        0.8117588578783275
+      ],
+      "accuracy": [
+        -0.17999999999999994,
+        0.0
+      ]
+    }
+  }
+}
