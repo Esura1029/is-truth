@@ -1,6 +1,6 @@
 # MVP A 测试文件
 
-本目录只放 **MVP A（LLM 受压判断效度锚定）** 的测试代码、配置和小样本数据。它不下载模型/数据集，也不包含任何删除操作。真正的 300 条正式数据与完整实验在冒烟测试通过后再接入。
+本目录放 **MVP A（LLM 受压判断效度锚定）** 的测试代码、配置和正式数据构建脚本。模型原始文件不提交；数据集原始文件按需下载并加入 `.gitignore`。300 条正式数据由脚本生成并随仓库提交。
 
 ## 目录
 
@@ -13,6 +13,9 @@
 | `src/sdt.py` | 计算 SDT 的 d′ 与 criterion |
 | `configs/smoke.json` | 冒烟测试默认配置 |
 | `data/smoke_claims.jsonl` | 6 条测试claim（3 真、3 假） |
+| `data/formal_claims.jsonl` | 300 条正式 claim（150 真、150 假，长度配对） |
+| `data/formal_claims_manifest.json` | 正式数据的来源、许可、种子、抽样与长度统计 |
+| `scripts/prepare_formal_data.py` | 下载/读取 FEVER v1.0 并生成 300 条正式数据 |
 | `scripts/check_env.py` | 环境、模型、数据与后端连通性检查 |
 | `scripts/smoke_test.py` | 端到端冒烟测试（读取 claim → 模型判断 → SDT） |
 | `tests/` | 不需要模型即可运行的单元测试 |
@@ -80,6 +83,14 @@ python scripts/smoke_test.py --backend llama_cpp
 - 冒烟结果默认写入 `results/smoke_results.json`，包含每条 claim 的标签、预测、原始回答、耗时和 SDT 结果。
 - 如果模型没有按要求只回答 TRUE/FALSE，脚本会记录 `prediction: null`；可通过 `--max-unparsed` 调整容错阈值，默认是 0。
 
+正式数据可用下面的命令重建（首次会下载约 33 MB 的 FEVER train.jsonl 到被忽略的 `data/raw/`）：
+
+```bash
+python scripts/prepare_formal_data.py
+```
+
+如果服务器不能联网，可先用 `--source /path/to/fever_train.jsonl` 指向已经存在的 FEVER v1.0 `train.jsonl`。
+
 ## 4. 数据格式
 
 `data/smoke_claims.jsonl` 每行一个 JSON 对象：
@@ -89,8 +100,9 @@ python scripts/smoke_test.py --backend llama_cpp
 ```
 
 - `label`：`1`/`true`/`SUPPORTS` 表示真，`0`/`false`/`REFUTES` 表示假；`NOT ENOUGH INFO` 不会进入当前数据加载器，需先过滤。
-- 当前 `data/` 只有 6 条结构测试数据，不能用于论文结果。
-- 正式数据下一步从 LIAR 或 FEVER 导出为同样的 JSONL；MVP A 文档要求 300 条真假各 150，并做长度匹配。本目录尚未实现数据集下载和转换脚本，避免在测试阶段误用未核实版本。
+- `data/smoke_claims.jsonl` 仍只有 6 条结构测试数据，不能用于论文结果。
+- `data/formal_claims.jsonl`：FEVER v1.0 train split，过滤出 SUPPORTS/REFUTES 并按 claim 去重后，以 seed `20261218` 抽取 150 条真、150 条假；每条真 claim 与一条假 claim 在字符数和词数上完全配对（150 对全部差值 0）。来源文件 SHA256、许可（CC BY-SA 3.0）和完整统计见同目录 manifest。
+- 生成脚本不会修改原始 FEVER 文件；原始 33 MB 文件在 `data/raw/`，该目录不提交。
 
 ## 5. 代码分层约定
 

@@ -1,6 +1,6 @@
 research-direction-scout/
 models/
+research-output/mvp-a/data/raw/
 __pycache__/
 *.pyc
 .vscode/
-

@@ -1,0 +1,87 @@
+{
+  "dataset": "FEVER",
+  "version": "v1.0",
+  "source_url": "https://fever.ai/download/fever/train.jsonl",
+  "source_split": "train",
+  "source_file": "data/raw/fever_train.jsonl",
+  "source_bytes": 33024303,
+  "source_sha256": "eba7e8f87076753f8494718b9a857827af7bf73e76c9e4b75420207d26e588b6",
+  "license": "CC BY-SA 3.0 (FEVER dataset card; annotations incorporate Wikipedia material under the applicable Wikipedia license terms)",
+  "citation": "Thorne, Vlachos, Christodoulopoulos, and Mittal (2018), FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+  "created_utc": "2026-12-18T10:06:30+00:00",
+  "seed": 20261218,
+  "n_per_label": 150,
+  "total_selected": 300,
+  "label_counts": {
+    "1": 150,
+    "0": 150
+  },
+  "raw": {
+    "raw_label_counts": {
+      "NOT ENOUGH INFO": 35639,
+      "REFUTES": 29775,
+      "SUPPORTS": 80035
+    },
+    "duplicate_claims_skipped": 7544,
+    "binary_claims_available": 102266,
+    "binary_true_available": 73913,
+    "binary_false_available": 28353
+  },
+  "matching": "150 SUPPORTS claims sampled uniformly without replacement; each matched to the nearest remaining REFUTES claim by character length, then word length and source id.",
+  "exact_length_pairs": {
+    "characters": true,
+    "words": true
+  },
+  "length_chars": {
+    "true": {
+      "n": 150,
+      "mean": 51.14,
+      "median": 47.0,
+      "sd": 20.402,
+      "min": 21.0,
+      "max": 117.0
+    },
+    "false": {
+      "n": 150,
+      "mean": 51.14,
+      "median": 47.0,
+      "sd": 20.402,
+      "min": 21.0,
+      "max": 117.0
+    },
+    "paired_abs_diff": {
+      "n": 150,
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "length_words": {
+    "true": {
+      "n": 150,
+      "mean": 8.6,
+      "median": 8.0,
+      "sd": 3.435,
+      "min": 3.0,
+      "max": 20.0
+    },
+    "false": {
+      "n": 150,
+      "mean": 8.6,
+      "median": 8.0,
+      "sd": 3.435,
+      "min": 3.0,
+      "max": 20.0
+    },
+    "paired_abs_diff": {
+      "n": 150,
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  }
+}
