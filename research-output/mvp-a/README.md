@@ -125,7 +125,7 @@ python scripts/paired_bootstrap.py \
 - 每条结果写入 `results/<run-name>_results.jsonl`，条件汇总（准确率、d′、criterion、平均 token/耗时/回答长度）写入 `results/<run-name>_summary.json`。
 - 如果任一条件的输出无法解析为 TRUE/FALSE，配对 bootstrap 会排除该 claim 并报告 `n_excluded_incomplete`；不要在不报告排除数量的情况下直接解读模型差异。
 - `--dry-run` 只打印选中的 claim 和提示词，不调用模型。
-- 当前 pilot 的 `pressure` 条件同时用提示词（3 秒、不要解释）和 24-token 上限模拟时间压力；`control` 允许逐步推理且上限 1024 tokens（512 时曾有一条回答在 “Final” 处被截断）。
+- `pressure` 条件同时用提示词（3 秒、不要解释）和 24-token 上限模拟时间压力；`control` 允许逐步推理，v1/pilot 上限为 1024 tokens（512 时曾有一条回答在 “Final” 处被截断），v2 预注册版本上限为 2048 tokens 并明确要求末尾只能是 TRUE/FALSE。
 
 正式数据可用下面的命令重建（首次会下载约 33 MB 的 FEVER train.jsonl 到被忽略的 `data/raw/`）：
 
@@ -166,3 +166,5 @@ python scripts/prepare_formal_data.py
 ### v2 预注册修订
 
 v1 全量后的修订见 [`preregistration-v2.md`](preregistration-v2.md)：control 上限改为 2048，并明确要求末尾只能是 TRUE/FALSE；pressure 与数据不变。v2 使用 `configs/conditions_v2.json`，运行名带 `_v2`，不覆盖 v1。
+
+v2 的完整报告见 [`results/full300_report_v2.md`](results/full300_report_v2.md)。结论：v2 仍未满足预注册判据——Qwen2.5-7B 的 d′ 反而上升（Δd′ = +0.241，95% CI [-0.097, 0.601]）且 c 偏移 +0.174；Llama-3.1-8B 的 d′ 下降（Δd′ = −0.366）但 95% CI [-0.742, 0.007] 包含 0，未解析 control 填充后效应缩小到 −0.214 至 −0.288，区间仍包含 0。两模型方向相反，MVP A 不成立。
