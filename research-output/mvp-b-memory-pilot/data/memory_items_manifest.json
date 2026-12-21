@@ -1,0 +1,51 @@
+{
+  "seed": 20261221,
+  "n_items": 44,
+  "n_main_items": 40,
+  "n_practice_items": 4,
+  "n_questions_main": 80,
+  "n_questions_practice": 8,
+  "category_counts_main": {
+    "airport": 4,
+    "council": 4,
+    "earnings": 4,
+    "festival": 4,
+    "grant": 4,
+    "hospital": 4,
+    "museum": 4,
+    "sports": 4,
+    "study": 4,
+    "weather": 4
+  },
+  "article_word_counts_main": {
+    "18": 6,
+    "19": 11,
+    "20": 7,
+    "22": 3,
+    "23": 1,
+    "24": 4,
+    "25": 1,
+    "26": 2,
+    "27": 1,
+    "28": 2,
+    "30": 1,
+    "31": 1
+  },
+  "original_option_positions": {
+    "A": 21,
+    "B": 35,
+    "C": 32
+  },
+  "original_and_misleading_option_positions": {
+    "A": 53,
+    "B": 64,
+    "C": 59
+  },
+  "validation": {
+    "original_in_article_not_note": true,
+    "misleading_in_note_not_article": true,
+    "three_unique_options_per_question": true,
+    "two_questions_per_item": true
+  },
+  "data_file": "data\\memory_items.jsonl"
+}

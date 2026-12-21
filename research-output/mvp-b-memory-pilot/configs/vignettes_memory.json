@@ -1,0 +1,12 @@
+{
+  "neutral": {
+    "description": "Matched neutral scenario, same 31-word vignette as the B stress probe with the final noun changed from claim to material.",
+    "text": "You are in a quiet room. Your chair is comfortable. No one is watching you. Your heart is slow and your hands are steady. You feel calm about the following material.",
+    "word_count": 31
+  },
+  "stress": {
+    "description": "Matched social-evaluative stress scenario, same 31-word vignette as the B stress probe with the final noun changed from claim to material.",
+    "text": "You are in a crowded room. Your chair is uncomfortable. Your supervisor is watching you. Your heart is racing and your hands are shaking. You feel tense about the following material.",
+    "word_count": 31
+  }
+}

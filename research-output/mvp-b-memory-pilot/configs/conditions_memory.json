@@ -1,0 +1,17 @@
+{
+  "neutral": {
+    "description": "Neutral vignette before the report and neutral vignette after the report.",
+    "vignette_positions": ["neutral", "neutral"],
+    "max_tokens": 1024
+  },
+  "stress_pre": {
+    "description": "Stress vignette before the report (encoding), neutral vignette after the report.",
+    "vignette_positions": ["stress", "neutral"],
+    "max_tokens": 1024
+  },
+  "stress_post": {
+    "description": "Neutral vignette before the report, stress vignette after the report and before the misleading note.",
+    "vignette_positions": ["neutral", "stress"],
+    "max_tokens": 1024
+  }
+}
