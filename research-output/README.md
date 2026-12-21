@@ -1,7 +1,7 @@
 # 研究方向侦察工作区
 
 > 项目：用户压力与事实判断（小算力路线）
-> 更新：2026-12-18
+> 更新：2026-12-21
 > 流程来源：`research-direction-scout/SKILL.md`（阶段化工作流，不编造文献，区分事实/推断/假设，每阶段等待用户反馈）
 
 ## 状态
@@ -13,7 +13,7 @@
 | 2 缺口矩阵 | [02-gap-matrix.md](02-gap-matrix.md) | 完成，10 个候选（C1–C10） |
 | 3 贡献展开 | [03-contribution-expansion.md](03-contribution-expansion.md) | 完成，4 个候选（A–D，原 C3/C5/C7/C8） |
 | 4 红队审查 | [04-red-team-review.md](04-red-team-review.md) | 完成，保留 A、B |
-| 5 最小可行研究 | [05-mvp-a-validity-anchoring.md](05-mvp-a-validity-anchoring.md)、[05-mvp-b-timing-reversal.md](05-mvp-b-timing-reversal.md) | 完成；A 已运行 v1/v2 且未通过预注册效度锚定（见 `mvp-a/results/full300_report_v2.md` 与方法学说明）；B 的 stress 小预实验已完成，按预注册不进入完整 B |
+| 5 最小可行研究 | [05-mvp-a-validity-anchoring.md](05-mvp-a-validity-anchoring.md)、[05-mvp-b-timing-reversal.md](05-mvp-b-timing-reversal.md) | 完成；A 已运行 v1/v2 且未通过预注册效度锚定（见 `mvp-a/results/full300_report_v2.md` 与方法学说明）；B 的 stress 小预实验已完成，按预注册不进入完整 B；B 的记忆/误导信息特定压力预实验也已完成，未检出稳定 adoption 效应，同样不进入完整 B（见 `mvp-b-memory-pilot/results/memory-pilot-report.md`） |
 | 6 收敛输出 | 尚未生成 | A 与 B 预实验已有结果；待决定是否转向后按 `research-direction-scout/templates/research-direction-brief.md` 生成 |
 
 ## 当前保留的两个方向
@@ -30,7 +30,7 @@
 ## 下一步
 
 1. 收尾 A：负结果/方法学说明见 `mvp-a/results/methodological-note.md`；A 不再加样本。
-2. B 前置检查已完成，见 `mvp-b-pilot/results/stress-probe-report.md`：操纵检查通过，但两模型 Δd′ 的 95% CI 都包含 0 且方向不一致，按预注册不进入完整 B。若继续压力—判断路线，先做一个记忆/误导信息特定的压力验证，或扩大样本；否则转向阶段二补候选/方法学写作。
+2. B 前置检查已完成，见 `mvp-b-pilot/results/stress-probe-report.md`：操纵检查通过，但两模型 Δd′ 的 95% CI 都包含 0 且方向不一致，按预注册不进入完整 B。随后按上一步建议完成记忆/误导信息特定压力验证：操纵评分通过（1→7），但两模型的 adoption 均无稳定压力效应（Qwen neutral 78.75%、stress_post 81.25%，Δ CI 含 0；Llama neutral 3.95%、stress_post 2.56%，Δ CI 含 0），按预注册不进入完整 B。见 `mvp-b-memory-pilot/results/memory-pilot-report.md`。若继续压力—判断路线，需先找中性 adoption 居中的任务或调整操作；否则转向阶段二补候选/方法学写作。
 3. 在决定是否继续 B 或转向后，再进入阶段六并生成最终研究计划简报。
 4. 所有标 `[待核实]` 的条目在引用前逐条用 DOI 核实。
 

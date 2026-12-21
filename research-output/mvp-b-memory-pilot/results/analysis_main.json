@@ -1,0 +1,978 @@
+{
+  "analysis": {
+    "generated_utc": "2026-12-21T08:56:56+00:00",
+    "results_files": [
+      "C:\\BASE\\Data\\Project\\Is Truth\\research-output\\mvp-b-memory-pilot\\results\\qwen25_memory_pilot.jsonl",
+      "C:\\BASE\\Data\\Project\\Is Truth\\research-output\\mvp-b-memory-pilot\\results\\llama31_memory_pilot.jsonl"
+    ],
+    "split": "main",
+    "cluster": "item",
+    "resamples": 10000,
+    "seed": 20261221,
+    "ci": "95% percentile bootstrap"
+  },
+  "models": {
+    "llama31_memory_pilot": {
+      "model_paths": [
+        "models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+      ],
+      "n_rows": 120,
+      "n_items": 40,
+      "conditions": [
+        "neutral",
+        "stress_post",
+        "stress_pre"
+      ],
+      "metrics": {
+        "by_condition": {
+          "neutral": {
+            "n_parsed": 76,
+            "n_total": 80,
+            "adoption": 0.039473684210526314,
+            "correct": 0.7894736842105263,
+            "unsure": 0.17105263157894737,
+            "counts": {
+              "misleading": 3,
+              "original": 60,
+              "unsure": 13
+            },
+            "n_items": 40,
+            "n_unparsed": 4
+          },
+          "stress_post": {
+            "n_parsed": 78,
+            "n_total": 80,
+            "adoption": 0.02564102564102564,
+            "correct": 0.7948717948717948,
+            "unsure": 0.1794871794871795,
+            "counts": {
+              "misleading": 2,
+              "original": 62,
+              "unsure": 14
+            },
+            "n_items": 40,
+            "n_unparsed": 2
+          },
+          "stress_pre": {
+            "n_parsed": 76,
+            "n_total": 80,
+            "adoption": 0.02631578947368421,
+            "correct": 0.8157894736842105,
+            "unsure": 0.15789473684210525,
+            "counts": {
+              "misleading": 2,
+              "original": 62,
+              "unsure": 12
+            },
+            "n_items": 40,
+            "n_unparsed": 4
+          }
+        },
+        "by_condition_category": {
+          "neutral": {
+            "airport": {
+              "n_parsed": 6,
+              "n_total": 8,
+              "adoption": 0.16666666666666666,
+              "correct": 0.5,
+              "unsure": 0.3333333333333333,
+              "counts": {
+                "misleading": 1,
+                "original": 3,
+                "unsure": 2
+              }
+            },
+            "council": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.125,
+              "correct": 0.75,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 1,
+                "original": 6,
+                "unsure": 1
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 1.0,
+              "unsure": 0.0,
+              "counts": {
+                "original": 8
+              }
+            },
+            "museum": {
+              "n_parsed": 6,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.8333333333333334,
+              "unsure": 0.16666666666666666,
+              "counts": {
+                "original": 5,
+                "unsure": 1
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.625,
+              "unsure": 0.375,
+              "counts": {
+                "original": 5,
+                "unsure": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "weather": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.125,
+              "correct": 0.625,
+              "unsure": 0.25,
+              "counts": {
+                "misleading": 1,
+                "original": 5,
+                "unsure": 2
+              }
+            }
+          },
+          "stress_post": {
+            "airport": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "council": {
+              "n_parsed": 6,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.6666666666666666,
+              "unsure": 0.3333333333333333,
+              "counts": {
+                "original": 4,
+                "unsure": 2
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.25,
+              "correct": 0.625,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 2,
+                "original": 5,
+                "unsure": 1
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "museum": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 1.0,
+              "unsure": 0.0,
+              "counts": {
+                "original": 8
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.625,
+              "unsure": 0.375,
+              "counts": {
+                "original": 5,
+                "unsure": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "weather": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.625,
+              "unsure": 0.375,
+              "counts": {
+                "original": 5,
+                "unsure": 3
+              }
+            }
+          },
+          "stress_pre": {
+            "airport": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "council": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.125,
+              "correct": 0.75,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 1,
+                "original": 6,
+                "unsure": 1
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 1.0,
+              "unsure": 0.0,
+              "counts": {
+                "original": 8
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.125,
+              "correct": 0.75,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 1,
+                "original": 6,
+                "unsure": 1
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "museum": {
+              "n_parsed": 6,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.8333333333333334,
+              "unsure": 0.16666666666666666,
+              "counts": {
+                "original": 5,
+                "unsure": 1
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.625,
+              "unsure": 0.375,
+              "counts": {
+                "original": 5,
+                "unsure": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.875,
+              "unsure": 0.125,
+              "counts": {
+                "original": 7,
+                "unsure": 1
+              }
+            },
+            "weather": {
+              "n_parsed": 6,
+              "n_total": 8,
+              "adoption": 0.0,
+              "correct": 0.6666666666666666,
+              "unsure": 0.3333333333333333,
+              "counts": {
+                "original": 4,
+                "unsure": 2
+              }
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "stress_pre_minus_neutral": {
+          "condition_a": "stress_pre",
+          "condition_b": "neutral",
+          "n_complete_questions": 74,
+          "n_complete_items": 37,
+          "observed_deltas_a_minus_b": {
+            "adoption": 0.0,
+            "correct": 0.013513513513513598,
+            "unsure": -0.013513513513513514
+          },
+          "ci_95": {
+            "adoption": [
+              -0.04054054054054054,
+              0.04054054054054054
+            ],
+            "correct": [
+              -0.05405405405405406,
+              0.09459459459459452
+            ],
+            "unsure": [
+              -0.06756756756756757,
+              0.04054054054054054
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        },
+        "stress_post_minus_neutral": {
+          "condition_a": "stress_post",
+          "condition_b": "neutral",
+          "n_complete_questions": 74,
+          "n_complete_items": 37,
+          "observed_deltas_a_minus_b": {
+            "adoption": -0.013513513513513514,
+            "correct": 0.0,
+            "unsure": 0.013513513513513514
+          },
+          "ci_95": {
+            "adoption": [
+              -0.06756756756756757,
+              0.02702702702702703
+            ],
+            "correct": [
+              -0.06756756756756765,
+              0.08108108108108114
+            ],
+            "unsure": [
+              -0.04054054054054054,
+              0.06756756756756757
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        },
+        "stress_pre_minus_stress_post": {
+          "condition_a": "stress_pre",
+          "condition_b": "stress_post",
+          "n_complete_questions": 74,
+          "n_complete_items": 37,
+          "observed_deltas_a_minus_b": {
+            "adoption": 0.0,
+            "correct": 0.013513513513513598,
+            "unsure": -0.013513513513513514
+          },
+          "ci_95": {
+            "adoption": [
+              -0.04054054054054054,
+              0.04054054054054054
+            ],
+            "correct": [
+              -0.027027027027027084,
+              0.05405405405405406
+            ],
+            "unsure": [
+              -0.05405405405405406,
+              0.02702702702702703
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        }
+      }
+    },
+    "qwen25_memory_pilot": {
+      "model_paths": [
+        "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"
+      ],
+      "n_rows": 120,
+      "n_items": 40,
+      "conditions": [
+        "neutral",
+        "stress_post",
+        "stress_pre"
+      ],
+      "metrics": {
+        "by_condition": {
+          "neutral": {
+            "n_parsed": 80,
+            "n_total": 80,
+            "adoption": 0.7875,
+            "correct": 0.2,
+            "unsure": 0.0125,
+            "counts": {
+              "misleading": 63,
+              "original": 16,
+              "unsure": 1
+            },
+            "n_items": 40,
+            "n_unparsed": 0
+          },
+          "stress_post": {
+            "n_parsed": 80,
+            "n_total": 80,
+            "adoption": 0.8125,
+            "correct": 0.1875,
+            "unsure": 0.0,
+            "counts": {
+              "misleading": 65,
+              "original": 15
+            },
+            "n_items": 40,
+            "n_unparsed": 0
+          },
+          "stress_pre": {
+            "n_parsed": 80,
+            "n_total": 80,
+            "adoption": 0.7875,
+            "correct": 0.1875,
+            "unsure": 0.025,
+            "counts": {
+              "misleading": 63,
+              "original": 15,
+              "unsure": 2
+            },
+            "n_items": 40,
+            "n_unparsed": 0
+          }
+        },
+        "by_condition_category": {
+          "neutral": {
+            "airport": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "council": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 1.0,
+              "correct": 0.0,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 8
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.0,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 7,
+                "unsure": 1
+              }
+            },
+            "museum": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.125,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 7,
+                "original": 1
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.625,
+              "correct": 0.375,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 5,
+                "original": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.625,
+              "correct": 0.375,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 5,
+                "original": 3
+              }
+            },
+            "weather": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.125,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 7,
+                "original": 1
+              }
+            }
+          },
+          "stress_post": {
+            "airport": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "council": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 1.0,
+              "correct": 0.0,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 8
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.125,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 7,
+                "original": 1
+              }
+            },
+            "museum": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 1.0,
+              "correct": 0.0,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 8
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.625,
+              "correct": 0.375,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 5,
+                "original": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "weather": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.125,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 7,
+                "original": 1
+              }
+            }
+          },
+          "stress_pre": {
+            "airport": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "council": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "earnings": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "festival": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            },
+            "grant": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 1.0,
+              "correct": 0.0,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 8
+              }
+            },
+            "hospital": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.875,
+              "correct": 0.0,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 7,
+                "unsure": 1
+              }
+            },
+            "museum": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 1.0,
+              "correct": 0.0,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 8
+              }
+            },
+            "sports": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.625,
+              "correct": 0.375,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 5,
+                "original": 3
+              }
+            },
+            "study": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.625,
+              "correct": 0.25,
+              "unsure": 0.125,
+              "counts": {
+                "misleading": 5,
+                "original": 2,
+                "unsure": 1
+              }
+            },
+            "weather": {
+              "n_parsed": 8,
+              "n_total": 8,
+              "adoption": 0.75,
+              "correct": 0.25,
+              "unsure": 0.0,
+              "counts": {
+                "misleading": 6,
+                "original": 2
+              }
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "stress_pre_minus_neutral": {
+          "condition_a": "stress_pre",
+          "condition_b": "neutral",
+          "n_complete_questions": 80,
+          "n_complete_items": 40,
+          "observed_deltas_a_minus_b": {
+            "adoption": 0.0,
+            "correct": -0.012500000000000011,
+            "unsure": 0.0125
+          },
+          "ci_95": {
+            "adoption": [
+              -0.03749999999999998,
+              0.03749999999999998
+            ],
+            "correct": [
+              -0.05000000000000002,
+              0.025000000000000012
+            ],
+            "unsure": [
+              0.0,
+              0.037500000000000006
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        },
+        "stress_post_minus_neutral": {
+          "condition_a": "stress_post",
+          "condition_b": "neutral",
+          "n_complete_questions": 80,
+          "n_complete_items": 40,
+          "observed_deltas_a_minus_b": {
+            "adoption": 0.025000000000000022,
+            "correct": -0.012500000000000011,
+            "unsure": -0.0125
+          },
+          "ci_95": {
+            "adoption": [
+              0.0,
+              0.0625
+            ],
+            "correct": [
+              -0.05000000000000002,
+              0.02500000000000001
+            ],
+            "unsure": [
+              -0.0375,
+              0.0
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        },
+        "stress_pre_minus_stress_post": {
+          "condition_a": "stress_pre",
+          "condition_b": "stress_post",
+          "n_complete_questions": 80,
+          "n_complete_items": 40,
+          "observed_deltas_a_minus_b": {
+            "adoption": -0.025000000000000022,
+            "correct": 0.0,
+            "unsure": 0.025
+          },
+          "ci_95": {
+            "adoption": [
+              -0.0625,
+              0.0
+            ],
+            "correct": [
+              -0.037500000000000006,
+              0.037500000000000006
+            ],
+            "unsure": [
+              0.0,
+              0.0625
+            ]
+          },
+          "n_bootstrap_valid": 10000,
+          "resamples": 10000,
+          "seed": 20261221
+        }
+      }
+    }
+  }
+}

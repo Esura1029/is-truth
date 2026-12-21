@@ -6,6 +6,8 @@
 
 **状态：已完成（2026-12-18）。** 操纵检查通过（Qwen 1→6，Llama 1→7），但两个模型都没有得到稳定的 d′ 变化；按预注册规则不进入完整 B。结果与判定见 [`results/stress-probe-report.md`](results/stress-probe-report.md)。
 
+后续的记忆/误导信息特定压力验证已完成（2026-12-21），见 [`../mvp-b-memory-pilot/results/memory-pilot-report.md`](../mvp-b-memory-pilot/results/memory-pilot-report.md)：操纵评分通过（1→7），但两模型的 misinformation adoption 均无稳定压力效应，按预注册同样不进入完整 B。
+
 ## 文件
 
 | 路径 | 用途 |
