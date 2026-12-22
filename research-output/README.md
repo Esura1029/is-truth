@@ -14,7 +14,7 @@
 | 3 贡献展开 | [03-contribution-expansion.md](03-contribution-expansion.md) | 完成，4 个候选（A–D，原 C3/C5/C7/C8） |
 | 4 红队审查 | [04-red-team-review.md](04-red-team-review.md) | 完成，保留 A、B |
 | 5 最小可行研究 | [05-mvp-a-validity-anchoring.md](05-mvp-a-validity-anchoring.md)、[05-mvp-b-timing-reversal.md](05-mvp-b-timing-reversal.md) | 完成；A 已运行 v1/v2 且未通过预注册效度锚定（见 `mvp-a/results/full300_report_v2.md` 与方法学说明）；B 的 stress 小预实验已完成，按预注册不进入完整 B；B 的记忆/误导信息特定压力预实验也已完成，未检出稳定 adoption 效应，同样不进入完整 B（见 `mvp-b-memory-pilot/results/memory-pilot-report.md`） |
-| 6 收敛输出 | [research-direction-brief.md](06-convergence/research-direction-brief.md)、[paper-draft.md](06-convergence/paper-draft.md) | 完成；阶段六收敛为唯一主方向“提示词压力的构念效度审计”，含方法学/负结果短文草稿 |
+| 6 收敛输出 | [research-direction-brief.md](06-convergence/research-direction-brief.md)、[paper-draft.md](06-convergence/paper-draft.md)、[paper-draft-zh.md](06-convergence/paper-draft-zh.md) | 完成；阶段六收敛为唯一主方向“提示词压力的构念效度审计”，含方法学/负结果短文草稿（英文原版与中文版） |
 
 ## 当前保留的两个方向
 
@@ -33,7 +33,7 @@
 
 1. 收尾 A：负结果/方法学说明见 `mvp-a/results/methodological-note.md`；A 不再加样本。
 2. B 前置检查已完成，见 `mvp-b-pilot/results/stress-probe-report.md`：操纵检查通过，但两模型 Δd′ 的 95% CI 都包含 0 且方向不一致，按预注册不进入完整 B。随后按上一步建议完成记忆/误导信息特定压力验证：操纵评分通过（1→7），但两模型的 adoption 均无稳定压力效应（Qwen neutral 78.75%、stress_post 81.25%，Δ CI 含 0；Llama neutral 3.95%、stress_post 2.56%，Δ CI 含 0），按预注册不进入完整 B。见 `mvp-b-memory-pilot/results/memory-pilot-report.md`。若继续压力—判断路线，需先找中性 adoption 居中的任务或调整操作；否则转向阶段二补候选/方法学写作。
-3. 阶段六已生成简报与论文草稿；下一步为文献/引用最终核对、补充材料整理与目标 workshop 投稿。
+3. 阶段六已生成简报与论文草稿（含中文版）；下一步为文献/引用最终核对、补充材料整理与目标 workshop 投稿。
 4. 所有标 `[待核实]` 的条目在引用前逐条用 DOI 核实；2026 三篇 arXiv 基准已于 2026-12-21 核对摘要。
 
 ## 证据标签约定
